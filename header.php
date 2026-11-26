@@ -8,14 +8,23 @@ $flash = getFlash();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo isset($pageTitle) ? e($pageTitle) . ' | RentEase' : 'RentEase - House & Property Rental DBMS'; ?></title>
+    <title><?php echo isset($pageTitle) ? e($pageTitle) . ' | RentEase' : 'RentEase — House & Property Rental DBMS'; ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="site-header">
     <div class="container header-inner">
         <a href="index.php" class="brand">
-            <span class="brand-icon">R</span>
+            <span class="brand-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20h14V9.5"></path>
+                    <path d="M9.5 20v-6h5v6"></path>
+                </svg>
+            </span>
             <span class="brand-text">
                 <h1>RentEase</h1>
                 <span>Property &amp; Rental Management</span>

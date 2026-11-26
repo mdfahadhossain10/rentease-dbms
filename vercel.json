@@ -12,6 +12,10 @@
       "dest": "/styles.css"
     },
     {
+      "src": "/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "/api/index.php"
     }

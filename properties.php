@@ -230,10 +230,20 @@ require_once __DIR__ . '/header.php';
                             <tr>
                                 <td>#<?php echo (int)$row['property_id']; ?></td>
                                 <td>
-                                    <strong><?php echo e($row['title']); ?></strong><br>
-                                    <span class="text-muted"><?php echo e($row['address']); ?></span>
+                                    <div class="prop-cell">
+                                        <img class="prop-thumb" src="<?php echo e(propertyImage((int)$row['property_id'])); ?>" alt="<?php echo e($row['title']); ?>">
+                                        <div>
+                                            <strong><?php echo e($row['title']); ?></strong><br>
+                                            <span class="text-muted"><?php echo e($row['address']); ?></span>
+                                        </div>
+                                    </div>
                                 </td>
-                                <td><?php echo e($row['owner_name']); ?></td>
+                                <td>
+                                    <div class="avatar-cell">
+                                        <span class="avatar-chip"><?php echo e(userInitials($row['owner_name'])); ?></span>
+                                        <span><?php echo e($row['owner_name']); ?></span>
+                                    </div>
+                                </td>
                                 <td><strong><?php echo formatMoney($row['rent']); ?></strong></td>
                                 <td>
                                     <?php if ((int)$row['review_count'] > 0): ?>
@@ -268,5 +278,42 @@ require_once __DIR__ . '/header.php';
         </div>
     </div>
 </div>
+
+<?php if ($properties): ?>
+<div class="card">
+    <h3 class="card-title">
+        <span>Property Photo Gallery</span>
+        <span class="text-muted"><?php echo count($properties); ?> listing(s)</span>
+    </h3>
+    <div class="property-grid">
+        <?php foreach ($properties as $row): ?>
+            <article class="property-tile">
+                <div class="property-media">
+                    <img src="<?php echo e(propertyImage((int)$row['property_id'])); ?>" alt="<?php echo e($row['title']); ?>">
+                    <div class="property-media-badge"><?php echo statusBadge($row['status']); ?></div>
+                    <div class="property-media-price"><?php echo formatMoney($row['rent']); ?> <span>/ month</span></div>
+                </div>
+                <div class="property-body">
+                    <h4><?php echo e($row['title']); ?></h4>
+                    <div class="property-address">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span><?php echo e($row['address']); ?></span>
+                    </div>
+                    <div class="property-meta-footer">
+                        <?php if ((int)$row['review_count'] > 0): ?>
+                            <span><?php echo renderStars((int)round($row['avg_rating'])); ?> <span class="text-muted">(<?php echo number_format((float)$row['avg_rating'], 1); ?>)</span></span>
+                        <?php else: ?>
+                            <span class="text-muted">No reviews yet</span>
+                        <?php endif; ?>
+                        <?php if ($canManage && $row['status'] === 'available'): ?>
+                            <a href="rentals.php?property_id=<?php echo (int)$row['property_id']; ?>" class="btn btn-sm">Assign</a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</div>
+<?php endif; ?>
 
 <?php require_once __DIR__ . '/footer.php'; ?>

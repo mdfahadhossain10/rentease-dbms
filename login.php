@@ -41,8 +41,22 @@ $pageTitle = 'Login';
 require_once __DIR__ . '/header.php';
 ?>
 
-<div class="auth-wrapper">
-    <div class="card">
+<div class="auth-split">
+    <div class="auth-showcase">
+        <img src="assets/images/hero-residence.jpg" alt="Modern residential apartments">
+        <div class="auth-showcase-inner">
+            <span class="hero-eyebrow" style="margin-bottom:10px;">RentEase Workspace</span>
+            <h3>Manage Properties &amp; Leases Effortlessly</h3>
+            <p>Access real-time rental agreements, payment ledgers, maintenance queues, and verified tenant reviews.</p>
+            <ul class="auth-highlights">
+                <li>✓ Role-based Admin, Owner &amp; Tenant portals</li>
+                <li>✓ Automatic property availability synchronization</li>
+                <li>✓ Instant rent payment &amp; maintenance tracking</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="auth-panel">
         <h2 class="card-title">Sign In to RentEase</h2>
 
         <?php if ($error !== ''): ?>
@@ -60,7 +74,7 @@ require_once __DIR__ . '/header.php';
                 <input type="password" id="password" name="password" placeholder="Enter your password" required>
             </div>
 
-            <button type="submit" class="btn-block">Login</button>
+            <button type="submit" class="btn-block">Sign In</button>
         </form>
 
         <p class="text-muted" style="margin-top:14px;text-align:center;">
@@ -68,7 +82,7 @@ require_once __DIR__ . '/header.php';
         </p>
 
         <div class="demo-box">
-            <h4>Demo Accounts (Password: <code>123456</code>)</h4>
+            <h4>Quick Demo Accounts (Password: <code>123456</code>)</h4>
             <div class="btn-group">
                 <button type="button" class="btn-secondary btn-sm" onclick="fillLogin('admin@rentease.com')">Fill Admin</button>
                 <button type="button" class="btn-secondary btn-sm" onclick="fillLogin('rahim@rentease.com')">Fill Owner</button>

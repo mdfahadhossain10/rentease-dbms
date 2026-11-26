@@ -242,8 +242,18 @@ require_once __DIR__ . '/header.php';
                         <?php foreach ($reviews as $row): ?>
                             <tr>
                                 <td>#<?php echo (int)$row['review_id']; ?></td>
-                                <td><strong><?php echo e($row['property']); ?></strong></td>
-                                <td><?php echo e($row['tenant']); ?></td>
+                                <td>
+                                    <div class="prop-cell">
+                                        <img class="prop-thumb" src="<?php echo e(propertyImage((int)$row['property_id'])); ?>" alt="<?php echo e($row['property']); ?>">
+                                        <strong><?php echo e($row['property']); ?></strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="avatar-cell">
+                                        <span class="avatar-chip"><?php echo e(userInitials($row['tenant'])); ?></span>
+                                        <span><?php echo e($row['tenant']); ?></span>
+                                    </div>
+                                </td>
                                 <td><?php echo renderStars((int)$row['rating']); ?></td>
                                 <td><?php echo e($row['comment'] ?: '—'); ?></td>
                                 <td><?php echo e($row['review_date']); ?></td>

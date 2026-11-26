@@ -13,6 +13,23 @@ if ($file === 'styles.css') {
     exit;
 }
 
+if (strpos($file, 'assets/images/') === 0 && preg_match('/^assets\/images\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/', $file)) {
+    $imgPath = $rootDir . '/' . $file;
+    if (is_file($imgPath)) {
+        $ext = strtolower(pathinfo($imgPath, PATHINFO_EXTENSION));
+        $mimeMap = [
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+        ];
+        header('Content-Type: ' . ($mimeMap[$ext] ?? 'application/octet-stream'));
+        header('Cache-Control: public, max-age=86400');
+        readfile($imgPath);
+        exit;
+    }
+}
+
 $allowedPages = [
     'index.php',
     'login.php',

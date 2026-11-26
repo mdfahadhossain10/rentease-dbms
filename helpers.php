@@ -204,3 +204,32 @@ function syncPropertyStatus(PDO $pdo, int $propertyId): void
     $upd = $pdo->prepare("UPDATE Properties SET status = ? WHERE property_id = ?");
     $upd->execute([$newStatus, $propertyId]);
 }
+
+/**
+ * Return local cover photo path for a property card/thumbnail.
+ */
+function propertyImage(int $propertyId): string
+{
+    $images = [
+        'assets/images/prop-1.jpg',
+        'assets/images/prop-2.jpg',
+        'assets/images/prop-3.jpg',
+        'assets/images/prop-4.jpg',
+    ];
+    $idx = max(0, $propertyId - 1) % count($images);
+    return $images[$idx];
+}
+
+/**
+ * Return uppercase initials for avatar chips.
+ */
+function userInitials(string $name): string
+{
+    $parts = preg_split('/\s+/', trim($name));
+    if (!$parts || $parts[0] === '') {
+        return 'U';
+    }
+    $first = strtoupper(substr($parts[0], 0, 1));
+    $second = isset($parts[1]) ? strtoupper(substr($parts[1], 0, 1)) : '';
+    return $first . $second;
+}

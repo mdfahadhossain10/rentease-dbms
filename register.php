@@ -60,8 +60,22 @@ $pageTitle = 'Register';
 require_once __DIR__ . '/header.php';
 ?>
 
-<div class="auth-wrapper">
-    <div class="card">
+<div class="auth-split">
+    <div class="auth-showcase">
+        <img src="assets/images/prop-1.jpg" alt="Bright modern apartment interior">
+        <div class="auth-showcase-inner">
+            <span class="hero-eyebrow" style="margin-bottom:10px;">Join RentEase</span>
+            <h3>Your Home &amp; Rental Portal</h3>
+            <p>Register as a Tenant to track leases and submit maintenance requests, or as an Owner to list and manage your properties.</p>
+            <ul class="auth-highlights">
+                <li>✓ Browse verified apartments &amp; studios</li>
+                <li>✓ Transparent payment &amp; lease records</li>
+                <li>✓ Fast maintenance issue resolution</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="auth-panel">
         <h2 class="card-title">Create an Account</h2>
 
         <?php if ($error !== ''): ?>
@@ -106,7 +120,7 @@ require_once __DIR__ . '/header.php';
                 </div>
             </div>
 
-            <button type="submit" class="btn-block">Register</button>
+            <button type="submit" class="btn-block">Create Account</button>
         </form>
 
         <p class="text-muted" style="margin-top:14px;text-align:center;">

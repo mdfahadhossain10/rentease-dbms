@@ -209,7 +209,12 @@ require_once __DIR__ . '/header.php';
                         <?php foreach ($users as $row): ?>
                             <tr>
                                 <td>#<?php echo (int)$row['user_id']; ?></td>
-                                <td><strong><?php echo e($row['name']); ?></strong></td>
+                                <td>
+                                    <div class="avatar-cell">
+                                        <span class="avatar-chip"><?php echo e(userInitials($row['name'])); ?></span>
+                                        <strong><?php echo e($row['name']); ?></strong>
+                                    </div>
+                                </td>
                                 <td><?php echo e($row['email']); ?></td>
                                 <td><?php echo e($row['phone'] ?: '—'); ?></td>
                                 <td><?php echo statusBadge($row['role']); ?></td>
