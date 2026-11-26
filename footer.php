@@ -29,7 +29,7 @@
         </div>
         <div class="footer-bottom">
             <span>&copy; <?php echo date('Y'); ?> RentEase — House &amp; Property Rental Management System</span>
-            <span>Powered by PHP, PDO &amp; Relational SQL</span>
+            <span>Developed by <strong>Md Fahad Hossain</strong></span>
         </div>
     </div>
 </footer>
