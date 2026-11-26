@@ -1,0 +1,13 @@
+-- 1. Users Table (Tenant & Owner) CREATE TABLE Users
+ ( user_id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(100) UNIQUE NOT NULL, phone VARCHAR(20), role ENUM('tenant','owner','admin') NOT NULL, password VARCHAR(255) NOT NULL );
+
+
+ -- 2. Properties Table CREATE TABLE Properties ( property_id INT AUTO_INCREMENT PRIMARY KEY, owner_id INT, title VARCHAR(150) NOT NULL, address VARCHAR(255) NOT NULL, rent DECIMAL(10,2) NOT NULL, status ENUM('available','rented') DEFAULT 'available', FOREIGN KEY (owner_id) REFERENCES Users(user_id) ON DELETE CASCADE );
+
+ -- 3. Rentals Table CREATE TABLE Rentals ( rental_id INT AUTO_INCREMENT PRIMARY KEY, property_id INT, tenant_id INT, start_date DATE, end_date DATE, rent_amount DECIMAL(10,2), status ENUM('active','completed','cancelled') DEFAULT 'active', FOREIGN KEY (property_id) REFERENCES Properties(property_id) ON DELETE CASCADE, FOREIGN KEY (tenant_id) REFERENCES Users(user_id) ON DELETE CASCADE );
+
+ -- 4. Payments Table CREATE TABLE Payments ( payment_id INT AUTO_INCREMENT PRIMARY KEY, rental_id INT, amount DECIMAL(10,2) NOT NULL, payment_date DATE NOT NULL, method ENUM('cash','bank','online') DEFAULT 'cash', FOREIGN KEY (rental_id) REFERENCES Rentals(rental_id) ON DELETE CASCADE );
+
+ -- 5. Maintenance Requests Table CREATE TABLE MaintenanceRequests ( request_id INT AUTO_INCREMENT PRIMARY KEY, rental_id INT, description TEXT, request_date DATE DEFAULT CURRENT_DATE, status ENUM('pending','in_progress','resolved') DEFAULT 'pending', FOREIGN KEY (rental_id) REFERENCES Rentals(rental_id) ON DELETE CASCADE );
+
+ -- 6. Reviews Table CREATE TABLE Reviews ( review_id INT AUTO_INCREMENT PRIMARY KEY, property_id INT, tenant_id INT, rating INT CHECK (rating BETWEEN 1 AND 5), comment TEXT, review_date DATE DEFAULT CURRENT_DATE, FOREIGN KEY (property_id) REFERENCES Properties(property_id) ON DELETE CASCADE, FOREIGN KEY (tenant_id) REFERENCES Users(user_id) ON DELETE CASCADE );

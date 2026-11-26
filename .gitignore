@@ -1,0 +1,8 @@
+# Unrelated scratch/notes file
+hack.txt
+
+# Environment & local files
+.env
+.env.local
+.DS_Store
+Thumbs.db
